@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Floating Hearts Background */
+        .heart {
+            position: fixed;
+            color: rgba(255, 192, 203, 0.6);
+            font-size: 24px;
+            animation: float 15s infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-section h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .welcome-section p {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Birthday Cake */
+        .cake-container {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .cake-layer {
+            position: absolute;
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .layer1 {
+            bottom: 0;
+            width: 180px;
+            height: 60px;
+            left: 10px;
+        }
+
+        .layer2 {
+            bottom: 55px;
+            width: 140px;
+            height: 60px;
+            left: 30px;
+        }
+
+        .layer3 {
+            bottom: 110px;
+            width: 100px;
+            height: 60px;
+            left: 50px;
+        }
+
+        .candle {
+            position: absolute;
+            width: 8px;
+            height: 40px;
+            background: #fff;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 20px;
+            background: #ff6b00;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 1.5s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+            50% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+        }
+
+        /* Cards Section */
+        .cards-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .card p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .emoji {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Love Letter Section */
+        .love-letter {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-left: 5px solid #ff6b9d;
+        }
+
+        .love-letter h2 {
+            color: #764ba2;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+            text-align: center;
+        }
+
+        .love-letter p {
+            color: #333;
+            line-height: 2;
+            font-size: 1.2em;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        /* Interactive Button */
+        .surprise-btn {
+            display: block;
+            margin: 50px auto;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            background: linear-gradient(135deg, #ff6b9d, #c94b7f);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        /* Hidden Message */
+        .hidden-message {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            text-align: center;
+            animation: popIn 0.6s ease-out;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .hidden-message h2 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .hidden-message p {
+            color: #333;
+            font-size: 1.3em;
+            line-height: 1.8;
+        }
+
+        /* Memories Timeline */
+        .timeline {
+            position: relative;
+            padding: 50px 0;
+        }
+
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            margin-left: 50px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: slideRight 1s ease-out;
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-item::before {
+            content: '❤️';
+            position: absolute;
+            left: -50px;
+            top: 25px;
+            font-size: 2em;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .timeline-item h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .timeline-item p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .footer .heart-beat {
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+            font-size: 1.5em;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome-section h1 {
+                font-size: 2.5em;
+            }
+            
+            .welcome-section p {
+                font-size: 1.1em;
+            }
+            
+            .card h2 {
+                font-size: 1.5em;
+            }
+            
+            .love-letter h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div class="heart" style="left: 10%; animation-delay: 0s;">❤️</div>
+    <div class="heart" style="left: 20%; animation-delay: 2s;">💕</div>
+    <div class="heart" style="left: 30%; animation-delay: 4s;">💖</div>
+    <div class="heart" style="left: 40%; animation-delay: 1s;">❤️</div>
+    <div class="heart" style="left: 50%; animation-delay: 3s;">💕</div>
+    <div class="heart" style="left: 60%; animation-delay: 5s;">💖</div>
+    <div class="heart" style="left: 70%; animation-delay: 2.5s;">❤️</div>
+    <div class="heart" style="left: 80%; animation-delay: 4.5s;">💕</div>
+    <div class="heart" style="left: 90%; animation-delay: 1.5s;">💖</div>
+
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>🎉 Selamat Ulang Tahun Sayang! 🎉</h1>
+            <p>Hari ini adalah hari istimewa untukmu</p>
+            <p>Semoga semua impianmu terwujud</p>
+            <p>Dan kebahagiaan selalu menyertaimu</p>
+        </div>
+
+        <!-- Birthday Cake -->
+        <div class="cake-container">
+            <div class="cake">
+                <div class="cake-layer layer3">
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+                <div class="cake-layer layer2"></div>
+                <div class="cake-layer layer1"></div>
+            </div>
+        </div>
+
+        <!-- Cards Section -->
+        <div class="cards-section">
+            <div class="card">
+                <span class="emoji">🌟</span>
+                <h2>Kamu Luar Biasa</h2>
+                <p>Setiap hari bersamamu adalah hadiah terindah dalam hidupku. Terima kasih sudah menjadi cahaya yang menerangi hariku.</p>
+            </div>
+
+            <div class="card">
+                <span class="emoji">💝</span>
+                <h2>Cintaku Untukmu</h2>
+                <p>Cintaku padamu tumbuh setiap hari. Kamu bukan hanya pacarku, tapi juga sahabat terbaikku, teman hidupku.</p>
+            </div>
+
+            <div class="card">
+                <span class="emoji">🎈</span>
+                <h2>Harapanku</h2>
+                <p>Semoga tahun ini membawa kebahagiaan, kesuksesan, dan semua hal indah yang kamu impikan. Aku akan selalu di sisimu.</p>
+            </div>
+        </div>
+
+        <!-- Love Letter -->
+        <div class="love-letter">
+            <h2>💌 Surat Cinta Untukmu</h2>
+            <p>
+                Untuk yang tercinta,
+            </p>
+            <p>
+                Di hari spesialmu ini, aku ingin kamu tahu betapa berartinya kamu bagiku. Setiap momen yang kita lalui bersama adalah kenangan berharga yang akan selalu tersimpan di hatiku.
+            </p>
+            <p>
+                Senyummu adalah sumber kebahagiaanku, tawamu adalah musik terindah di telingaku, dan kehadiranmu membuat hidupku begitu bermakna. Kamu membuat segalanya menjadi lebih baik, lebih indah, lebih sempurna.
+            </p>
+            <p>
+                Aku bersyukur bisa merayakan hari istimewa ini bersamamu. Semoga kita bisa merayakan banyak ulang tahun lainnya di masa depan, bersama, saling mendukung, dan saling mencintai.
+            </p>
+            <p>
+                Selamat ulang tahun, sayangku. I love you more than words can say. ❤️
+            </p>
+            <p style="text-align: right; font-style: italic; margin-top: 30px;">
+                Dengan cinta,<br>
+                Yang selalu mencintaimu
+            </p>
+        </div>
+
+        <!-- Surprise Button -->
+        <button class="surprise-btn" onclick="showSurprise()">🎁 Klik untuk Kejutan Spesial!</button>
+
+        <!-- Hidden Message -->
+        <div class="hidden-message" id="surpriseMessage">
+            <h2>🌹 Pesan Spesial 🌹</h2>
+            <p style="font-size: 1.5em; color: #ff6b9d; font-weight: bold;">
+                "Dari semua hadiah yang ada di dunia ini, hadiah terbesar dalam hidupku adalah KAMU"
+            </p>
+            <p style="margin-top: 20px;">
+                Terima kasih sudah menjadi bagian dari hidupku. Terima kasih untuk setiap senyum, setiap tawa, setiap air mata, dan setiap momen yang kita bagi bersama.
+            </p>
+            <p style="font-size: 2em; margin-top: 20px;">
+                I LOVE YOU SO MUCH! 💕💕💕
+            </p>
+        </div>
+
+        <!-- Memories Timeline -->
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Pertemuan Pertama Kita</h3>
+                <p>Masih ingat saat pertama kali kita bertemu? Aku langsung tahu ada sesuatu yang spesial tentang kamu. Dan aku benar!</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Kencan Pertama</h3>
+                <p>Hari yang tak terlupakan ketika kita pergi kencan pertama. Aku gugup, tapi bahagia. Sejak saat itu, aku tahu kamu adalah orangnya.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Momen-Momen Berharga</h3>
+                <p>Setiap detik bersamamu adalah momen berharga. Dari hal kecil hingga petualangan besar, semuanya sempurna karena aku bersama kamu.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Hari Ini & Masa Depan</h3>
+                <p>Di hari ulang tahunmu ini, aku berjanji akan terus menjaga dan mencintaimu. Mari kita buat lebih banyak kenangan indah bersama!</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Made with <span class="heart-beat">❤️</span> for You</p>
+            <p>Happy Birthday Once Again! 🎂🎉</p>
+        </div>
+    </div>
+
+    <script>
+        function showSurprise() {
+            var message = document.getElementById('surpriseMessage');
+            if (message.style.display === 'none' || message.style.display === '') {
+                message.style.display = 'block';
+                // Scroll ke pesan
+                message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                message.style.display = 'none';
+            }
+        }
+
+        // Tambahkan efek klik pada kue untuk meniup lilin
+        document.querySelector('.cake').addEventListener('click', function() {
+            var flame = document.querySelector('.flame');
+            if (flame.style.display !== 'none') {
+                flame.style.display = 'none';
+                alert('🎉 Selamat! Kamu sudah meniup lilinnya! Semoga semua keinginanmu terkabul! 🎉');
+            } else {
+                flame.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
